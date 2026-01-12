@@ -9,9 +9,16 @@ import SwiftUI
 
 @main
 struct PPESafetyApp: App {
+    @StateObject var authManager = AuthenticationManager()
+    
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            if authManager.isAuthenticated {
+                CameraView()
+                    .environmentObject(authManager)
+            } else {
+                LoginView(authManager: authManager)
+            }
         }
     }
 }
